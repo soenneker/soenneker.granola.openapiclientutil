@@ -46,7 +46,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Granola.HttpClients" Version="11.0.90" />
+        <PackageReference Include="Soenneker.Granola.HttpClients" Version="11.0.91" />
         <PackageReference Include="Soenneker.Granola.OpenApiClient" Version="11.0.58" />
     </ItemGroup>
 </Project>
