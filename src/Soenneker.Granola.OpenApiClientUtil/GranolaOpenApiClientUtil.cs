@@ -18,9 +18,10 @@ public sealed class GranolaOpenApiClientUtil : IGranolaOpenApiClientUtil
 
     public GranolaOpenApiClientUtil(IGranolaOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<GranolaOpenApiClient>(async token =>
+        _client = new AsyncSingleton<GranolaOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IGranolaOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
