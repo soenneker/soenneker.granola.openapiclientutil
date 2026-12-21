@@ -14,6 +14,7 @@ namespace Soenneker.Granola.OpenApiClientUtil;
 /// <inheritdoc cref="IGranolaOpenApiClientUtil" />
 public sealed class GranolaOpenApiClientUtil : IGranolaOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<GranolaOpenApiClient> _client;
 
     public GranolaOpenApiClientUtil(IGranolaOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class GranolaOpenApiClientUtil : IGranolaOpenApiClientUtil
             var clientProvider = (IGranolaOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new GranolaOpenApiClient(requestAdapter);
         });
